@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sain Store
 
-## Getting Started
+Sain Store is a responsive e-commerce demo built with Next.js, React, TypeScript, and Tailwind CSS. Shoppers can browse products, manage a cart that survives a refresh, and place a demo order with prices in AED.
 
-First, run the development server:
+## Try the shopping flow
 
-```bash
+Open **Products**, select **Ceramic Mug**, and add it to the cart. In **Cart**, increase the quantity to two. The total should be **AED 70**. Refresh the page to see that the quantity is saved, then proceed to checkout. Placing a demo order displays the confirmed total and empties the cart.
+
+## How it works
+
+- **Product pages:** The Next.js App Router uses `app/products/[id]/page.tsx` to display each product from a shared TypeScript catalog.
+- **Cart storage:** The browser saves a quantity for each product ID in Local Storage. Product names, photos, and prices come from the catalog and local image files.
+- **Consistent totals:** Cart and Checkout both use `calculateCartTotal()` from `app/cart/cart-data.ts`. Each product’s unit price is multiplied by its quantity, then the line totals are added together.
+- **Checkout:** The form validates delivery details and shows a confirmation for the demo order. The confirmation lasts for the current visit.
+
+## Run locally
+
+With Node.js and npm installed, open a terminal in the project folder and run:
+
+```sh
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000` in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Quality checks
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```sh
+npm run lint
+npm run build
+```
 
-## Learn More
+After a successful build, start the production preview on port 3001:
 
-To learn more about Next.js, take a look at the following resources:
+```sh
+npm run start -- --port 3001
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Open `http://localhost:3001`. The product grid was tested at 375 px and 1280 px, and the demo checkout was tested at 375 px using Chrome’s device preview.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+On Windows PowerShell, you can use `npm.cmd` wherever these commands use `npm`.
