@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { Suspense, useState } from "react";
 import { products, type Product } from "./catalog";
 import AddToCartButton from "./[id]/AddToCartButton";
 
@@ -66,11 +67,49 @@ function ProductCard({ product }: { product: Product }) {
 }
 
 export default function ProductsPage() {
-  // "use client" at the top allows this page to respond to clicks and typing.
-  // State remembers the shopper's choices while they use this page.
+  // Each fresh visit starts with a clean search. Back restores the previous one.
+  const router = useRouter();
+
+  // Wait for the URL before showing results for a specific category.
+  return (
+    <Suspense
+      fallback={
+        <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+          <p role="status" className="text-slate-600">Loading products…</p>
+        </main>
+      }
+    >
+      <ProductBrowser key={router.bfcacheId} />
+    </Suspense>
+  );
+}
+
+function ProductBrowser() {
+  const router = useRouter();
+  // A link like /products?category=tech selects Tech, even after a refresh.
+  const searchParams = useSearchParams();
+  const requested = searchParams.get("category")?.trim().toLowerCase();
+  const category =
+    categories.find((item) => item.toLowerCase() === requested) ?? "All";
+
   const [search, setSearch] = useState("");
-  const [category, setCategory] = useState<Category>("All");
   const [sort, setSort] = useState("featured");
+
+  // Keep the URL and the selected category together. Back and Forward work too.
+  function selectCategory(next: Category) {
+    const params = new URLSearchParams(searchParams.toString());
+    if (next === "All") {
+      params.delete("category");
+    } else {
+      params.set("category", next.toLowerCase());
+    }
+
+    const query = params.toString();
+    if (query === searchParams.toString()) return;
+
+    const href = query ? `/products?${query}` : "/products";
+    router.push(href, { scroll: false });
+  }
 
   // Match every search word, ignoring capitals and extra spaces.
   const words = search.toLowerCase().split(/\s+/).filter(Boolean);
@@ -96,7 +135,7 @@ export default function ProductsPage() {
 
   function resetFilters() {
     setSearch("");
-    setCategory("All");
+    selectCategory("All");
     setSort("featured");
   }
 
@@ -163,7 +202,7 @@ export default function ProductsPage() {
                   key={item}
                   type="button"
                   aria-pressed={category === item}
-                  onClick={() => setCategory(item)}
+                  onClick={() => selectCategory(item)}
                   className="flex min-h-11 cursor-pointer items-center gap-3 rounded-xl bg-slate-50 px-3 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-sky-700 aria-pressed:bg-sky-100 aria-pressed:font-semibold aria-pressed:text-sky-900 md:bg-transparent md:text-base"
                 >
                   <svg
