@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import CartBadge from "./cart/CartBadge";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -12,18 +13,18 @@ type LayoutProps = {
 };
 
 const navLinkClass =
-  "rounded-md px-3 py-2 font-medium transition-colors hover:bg-slate-700 focus-visible:outline-2 focus-visible:outline-white";
+  "inline-flex min-h-11 items-center gap-1.5 rounded-lg px-1.5 text-sm font-medium transition-colors hover:bg-slate-700 focus-visible:outline-2 focus-visible:outline-white sm:gap-2 sm:px-3 sm:text-base";
 
 function StoreNavigation() {
   return (
     <header className="bg-slate-900 text-white">
       <nav
         aria-label="Main navigation"
-        className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3 sm:px-6"
+        className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-1 gap-y-2 px-3 py-2.5 min-[360px]:px-4 sm:px-6"
       >
-        <span className="text-xl font-bold">Sain Store</span>
+        <span className="font-bold min-[360px]:text-lg sm:text-xl">Sain Store</span>
 
-        <div className="flex items-center gap-1">
+        <div className="flex items-center sm:gap-1">
           <Link href="/" className={navLinkClass}>
             Home
           </Link>
@@ -31,7 +32,22 @@ function StoreNavigation() {
             Products
           </Link>
           <Link href="/cart" className={navLinkClass}>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="hidden size-5 min-[375px]:block"
+            >
+              <path d="M2 3h3l2.4 11.5a2 2 0 0 0 2 1.5H18a2 2 0 0 0 2-1.5L22 7H6" />
+              <circle cx="10" cy="20" r="1.25" />
+              <circle cx="18" cy="20" r="1.25" />
+            </svg>
             Cart
+            <CartBadge />
           </Link>
         </div>
       </nav>

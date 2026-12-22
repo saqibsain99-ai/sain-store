@@ -2,7 +2,12 @@
 
 import Link from "next/link";
 import { useEffect, useState, type FormEvent } from "react";
-import { calculateCartTotal, readCart, type CartItem } from "../cart/cart-data";
+import {
+  calculateCartTotal,
+  readCart,
+  saveQuantity,
+  type CartItem,
+} from "../cart/cart-data";
 
 type CheckoutCart = "loading" | "unavailable" | CartItem[];
 
@@ -110,7 +115,7 @@ export default function CheckoutPage() {
 
     try {
       for (const item of savedCart) {
-        localStorage.removeItem(`sain-store:cart:${item.product.id}`);
+        saveQuantity(item.product.id, 0);
       }
     } catch {
       setCart(readCart());

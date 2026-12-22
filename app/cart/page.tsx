@@ -2,7 +2,13 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { calculateCartTotal, readCart, type CartItem } from "./cart-data";
+import {
+  calculateCartTotal,
+  readCart,
+  readQuantity,
+  saveQuantity,
+  type CartItem,
+} from "./cart-data";
 
 type CartState = "loading" | "unavailable" | CartItem[];
 
@@ -28,15 +34,18 @@ export default function CartPage() {
   }, []);
 
   function changeQuantity(productId: string, change: -1 | 1) {
-    const key = `sain-store:cart:${productId}`;
     setSaveError("");
 
     try {
-      const current = Number(localStorage.getItem(key) ?? "0");
+      const current = readQuantity(productId);
+      if (current === null) {
+        setCart("unavailable");
+        return;
+      }
       const next = current + change;
 
       if (current > 0 && Number.isSafeInteger(next) && next >= 1) {
-        localStorage.setItem(key, String(next));
+        saveQuantity(productId, next);
       }
 
       setCart(readCart());
@@ -46,11 +55,10 @@ export default function CartPage() {
   }
 
   function removeProduct(productId: string) {
-    const key = `sain-store:cart:${productId}`;
     setSaveError("");
 
     try {
-      localStorage.removeItem(key);
+      saveQuantity(productId, 0);
       setCart(readCart());
     } catch {
       setSaveError("Your browser could not remove this item. Please try again.");
