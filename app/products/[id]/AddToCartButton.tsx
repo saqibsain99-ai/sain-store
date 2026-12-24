@@ -55,7 +55,7 @@ export default function AddToCartButton({ productId }: AddToCartButtonProps) {
   }
 
   return (
-    <div className="mt-6 w-40 max-w-full [li_&]:w-full">
+    <div className="mt-6 w-40 max-w-full in-[li]:w-full">
       {/* Both states occupy the same 48-pixel-high space. */}
       <div
         role={inCart ? "group" : undefined}
