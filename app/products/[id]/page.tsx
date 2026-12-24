@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { products } from "../catalog";
+import { WishlistButton } from "../../wishlist/WishlistControls";
 import AddToCartButton from "./AddToCartButton";
 
 type ProductPageProps = {
@@ -30,6 +31,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
             sizes="(min-width: 1152px) 536px, (min-width: 768px) 50vw, 100vw"
             className="object-contain"
           />
+          <WishlistButton product={product} />
         </div>
 
         <div>

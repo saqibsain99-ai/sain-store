@@ -1,11 +1,9 @@
 "use client";
 
-import Image from "next/image";
-import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
 import { products, type Product } from "./catalog";
-import AddToCartButton from "./[id]/AddToCartButton";
+import ProductCard from "./ProductCard";
 
 // Product["category"] reuses the allowed category names from catalog.ts.
 // "All" lets shoppers browse every category.
@@ -24,47 +22,6 @@ const icons: Record<Category, string> = {
   Tech: "M2 4h20v13H2z M12 17v4 M8 21h8",
   Travel: "M4 7h16v13H4z M9 7V4h6v3 M8 7v13 M16 7v13",
 };
-
-// This component displays one product. It uses the same cart button as the detail page.
-// The product prop must match the Product type, including its numeric priceAED.
-function ProductCard({ product }: { product: Product }) {
-  return (
-    <li className="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition-shadow hover:shadow-md">
-      <Link
-        href={`/products/${product.id}`}
-        className="group grow focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-sky-700"
-      >
-        <div className="relative aspect-[4/3] overflow-hidden bg-slate-100 sm:aspect-square">
-          <Image
-            src={`/product-images/${product.id}.jpg`}
-            alt=""
-            fill
-            sizes="(min-width: 1152px) 272px, (min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-            className="object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-105"
-          />
-        </div>
-        <div className="px-5 pt-4 sm:pt-5">
-          <p className="text-xs font-semibold tracking-widest text-sky-800 uppercase">
-            {product.category}
-          </p>
-          <h2 className="mt-1 text-xl font-semibold tracking-tight group-hover:text-sky-800">
-            {product.name}
-          </h2>
-          <p className="mt-2 text-lg font-bold">AED {product.priceAED}</p>
-        </div>
-      </Link>
-
-      {/* Keep the button outside the link so adding an item stays on this page. */}
-      <div
-        role="group"
-        aria-label={product.name}
-        className="px-5 pb-3 sm:pb-4 [&_button]:w-full [&_button]:cursor-pointer"
-      >
-        <AddToCartButton productId={product.id} />
-      </div>
-    </li>
-  );
-}
 
 export default function ProductsPage() {
   // Each fresh visit starts with a clean search. Back restores the previous one.
