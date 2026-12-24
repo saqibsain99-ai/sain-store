@@ -17,7 +17,7 @@ const navLinkClass =
 
 function StoreNavigation() {
   return (
-    <header className="bg-slate-900 text-white">
+    <header className="sticky top-0 z-50 bg-slate-900 text-white">
       <nav
         aria-label="Main navigation"
         className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-1 gap-y-2 px-3 py-2.5 min-[360px]:px-4 sm:px-6"
@@ -57,8 +57,8 @@ function StoreNavigation() {
 
 export default function RootLayout({ children }: LayoutProps) {
   return (
-    <html lang="en">
-      <body className="min-h-screen bg-white text-slate-900">
+    <html lang="en" className="scroll-pt-16 overscroll-y-none">
+      <body className="min-h-screen overscroll-y-none bg-white text-slate-900">
         <StoreNavigation />
         {children}
       </body>
